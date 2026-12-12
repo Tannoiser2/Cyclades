@@ -30,8 +30,17 @@ func _init() -> void:
 		main._inizia_partita({"fazioni": fz, "squadre": n == 6, "seme": 7})
 		main.M.pausa_animazioni = 0.0
 		var passi := int(a[5]) if a.size() > 5 else 200
+		var cerca := a[6] if a.size() > 6 else ""
+		main.guida = cerca != ""
 		for k in passi:
 			await process_frame
+			if cerca != "" and not main.req.is_empty():
+				if main.popup and is_instance_valid(main.popup) and k < passi - 40:
+					main.popup.queue_free()
+				if main.req.get("chiave", "") == cerca and int(main.M.S["ciclo"]) >= 2:
+					break
+				var v = main.ia.rispondi(int(main.req["f"]), main.req)
+				main._rispondi(v)
 	for k in 30:
 		await process_frame
 	var img := root.get_texture().get_image()

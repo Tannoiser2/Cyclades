@@ -1298,6 +1298,7 @@ func _mostra_regolamento(pagina: int) -> void:
 	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rt.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var dim := 20 if s.y > 900 else 17
+	rt.add_theme_constant_override("line_separation", 4)
 	rt.add_theme_font_size_override("normal_font_size", dim)
 	rt.add_theme_font_size_override("bold_font_size", dim)
 	rt.add_theme_font_size_override("italics_font_size", dim)
