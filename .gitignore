@@ -1,0 +1,5 @@
+.godot/
+build/
+tools/__pycache__/
+tools/mappa/__pycache__/
+*.tmp
